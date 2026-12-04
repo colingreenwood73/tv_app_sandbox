@@ -4,8 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hello World</title>
+  <style>
+    #button-1 {
+      padding: 10px 16px;
+      border: 2px solid #2563eb;
+      border-radius: 6px;
+      background: white;
+      color: #2563eb;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #button-1[aria-pressed="true"] {
+      background: #2563eb;
+      color: white;
+    }
+  </style>
 </head>
 <body>
   <h1>Hello World</h1>
+  <button id="button-1" type="button" aria-pressed="false">button 1</button>
+  <script>
+    const button1 = document.getElementById('button-1');
+    button1.addEventListener('click', () => {
+      const isPressed = button1.getAttribute('aria-pressed') === 'true';
+      button1.setAttribute('aria-pressed', String(!isPressed));
+    });
+  </script>
 </body>
 </html>
